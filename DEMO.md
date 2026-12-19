@@ -1,6 +1,8 @@
 # The 9,600-litre puzzle
 
-**[Open the live app](https://arko-basu.github.io/OasisTrace/)** · [Try the user test](https://arko-basu.github.io/OasisTrace/#test) · [See the software results](SOFTWARE-TESTS.md)
+**[Open the live app](https://arko-basu.github.io/OasisTrace/)** · [Try the user test](https://arko-basu.github.io/OasisTrace/#test) · [User test results](TESTS.md) · [Software checks](SOFTWARE-TESTS.md)
+
+**What we observed.** In seven paired sessions, the table took 56.5 seconds on average and the map took 32.7 seconds. Seven table answers and six map answers were fully correct. The trial measured task performance using simulated readings.
 
 **Two changes. One unchanged farm total.** This 43-second recording uses screenshots of the working app and simulated measurements.
 
