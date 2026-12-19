@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OasisTrace · Liwa irrigation</title>
+<style>
+:root{--ink:#123a32;--muted:#506861;--line:#d5dfd7;--green:#0b5a49;--pale:#e2efe5;--paper:#f6f7f1;--sky:#185982;--rust:#a03f12;--lime:#e0f88c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#103e35;color:white}.wrap,main{width:min(1170px,94%);margin:auto}
+.wrap,nav,.row,.brand,.actions{display:flex;align-items:center;gap:12px}.wrap,.row{justify-content:space-between}.wrap{min-height:76px}.brand{font-size:23px;font-weight:750;letter-spacing:-1px;gap:8px}nav{gap:4px}
+button,input,textarea,select{font:inherit;color:inherit}button,.btn{font-weight:650;text-decoration:none;font-size:14px;border:1px solid var(--line);padding:10px 15px;border-radius:10px;color:var(--ink);background:#fff;cursor:pointer}
+button:hover,.btn:hover{filter:brightness(.96);border-color:#75978a}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #e0843f;outline-offset:3px}
+button.primary{background:var(--green);color:white;border-color:var(--green)}button.light{background:var(--lime);color:#103e35;border-color:transparent}
+nav button{background:transparent;color:#d0e3da;border-color:transparent}nav button[aria-current=page]{background:#2a584c;color:#fff}
+main{margin:29px auto 22px}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.2vw,42px);letter-spacing:-1.55px;line-height:1.16;margin:7px 0}h2{font-size:22px;letter-spacing:-.65px;line-height:1.25}h3{font-size:17px;margin:4px 0}p{color:var(--muted)}
+small,.small,footer{color:var(--muted);font-size:13px}.kicker{font-size:11px;letter-spacing:1.65px;text-transform:uppercase;font-weight:750;color:var(--green)}
+.badge{background:var(--pale);display:inline-flex;border-radius:30px;align-items:center;gap:6px;color:#165542;font-weight:650;padding:5px 10px;font-size:12px;white-space:nowrap}
+.badge.high{background:#ffebd9;color:var(--rust)}.badge.low{background:#e1f1ff;color:var(--sky)}.badge.sample{background:#f4e6cc;color:#80521b}
+.actions{flex-wrap:wrap;gap:8px}.metrics,.layout,.fields{display:grid;gap:16px;margin:20px 0}.metrics{grid-template-columns:1.4fr 1fr 1fr 1fr;margin-bottom:16px}
+.card,.metric,details{background:white;border-radius:18px;border:1px solid var(--line)}.card{padding:21px;min-width:0}.metric{padding:16px 21px}
+.metric b{font-size:31px;display:block;letter-spacing:-1px;margin:1px 0;line-height:1.32}.metric b i{font-style:normal;font-size:18px;font-weight:500}
+.metric:first-child{background:var(--ink);border-color:var(--ink);color:white}.metric:first-child small{color:#c6dfd6}
+.rust{color:var(--rust)}.sky{color:var(--sky)}.layout{grid-template-columns:minmax(0,1.83fr) minmax(315px,1fr);align-items:start;margin-top:0}
+#map{display:block;width:100%;margin:15px 0 12px;border-radius:13px;background:#f3eddc;overflow:hidden}
+#map g[role]{cursor:pointer}#map g[role]:focus{outline:none}#map g[role]:hover .plot,#map g[role]:focus .plot{stroke:#0d302b;stroke-width:3;stroke-dasharray:6 3}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:#81ad78;margin-right:6px}.over{background:#e8894c}.under{background:#579ad0}.done{background:#146055}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}.inset{padding:14px 16px;background:#eff5ec;border-radius:11px;margin:14px 0;font-size:14px}.inset p{margin-top:4px}.bar{height:9px;background:#eef1eb;border-radius:3px;overflow:hidden;margin:5px 0 10px}.bar div{height:100%;border-radius:3px}
+.big{font-size:35px;letter-spacing:-1.2px;line-height:1.3;font-weight:700}.big span{font-size:17px;letter-spacing:0}
+.full{width:100%}summary{cursor:pointer;font-weight:650}details{padding:14px 17px;margin:14px 0;font-size:14px}details p{margin:10px 0}
+footer{max-width:1170px;width:94%;margin:15px auto 32px;padding-top:8px}.fields{grid-template-columns:repeat(2,1fr);margin:12px 0;gap:10px}label{font-size:13px;font-weight:600;display:block}
+input,textarea,select{width:100%;background:white;border-radius:8px;border:1px solid #b9c9bf;padding:9px;min-width:0;font-size:15px;margin:4px 0}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;accent-color:var(--green)}
+.table{overflow:auto;margin:15px 0}table{border-collapse:collapse;text-align:left;width:100%;white-space:nowrap;font-size:14px}th,td{padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#eff5ec;font-size:13px}td input{width:98px;margin:0}tr td:first-child{font-weight:700}
+#log td{padding:5px}#log input[name=name]{width:88px}#log button{padding:6px 11px}a{color:var(--green)}
+.narrow{max-width:825px;margin:auto}.narrow h2{margin:12px 0}.narrow .card{margin-top:18px}.choice{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:15px 0}
+.choice button{font-size:16px;padding:13px}.choice button[aria-pressed=true]{background:var(--green);color:white}
+.error{color:#a03416;font-weight:650;font-size:14px;margin:8px 0}.right{justify-content:flex-end}.space{margin:14px 0}.tabular{font-family:ui-monospace,monospace;font-size:13px}#status{position:fixed;left:50%;transform:translateX(-50%);bottom:15px;color:white;background:#123b33;padding:11px 20px;border-radius:12px;max-width:92%;z-index:3}#status:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.brand{font-size:20px}.wrap{flex-wrap:wrap;padding:10px 0}.intro{align-items:start;flex-direction:column}.metric{padding:14px}.metric b{font-size:28px}#panel{scroll-margin-top:10px}}
+@media(max-width:640px){main{margin-top:18px}.wrap{gap:8px}nav{order:3;width:100%}nav button{flex:1;padding:8px}.card{padding:14px}.metrics,.layout{gap:9px}.metrics{margin:15px 0 9px}.metric{padding:11px 12px}.metric b{font-size:25px}small,.small{font-size:12px}.legend{gap:9px;font-size:12px}button{font-size:13px;padding:10px 11px}h2{font-size:19px}.row{flex-wrap:wrap}.fields{grid-template-columns:1fr 1fr}.choice{grid-template-columns:1fr 1fr}#map{margin:10px 0}.narrow .card{margin-top:12px}.zonehead{font-size:13px}th,td{padding:8px}#log td:first-child,#log th:first-child{position:sticky;left:0;background:#eff5ec}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg width="33" height="38" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 1C12 9 2 18 2 25a15 14 0 0 0 30 0C32 18 22 8 17 1Z" fill="#dff592"/><path d="M6 26q5-5 11 0t11 0M9 31q4-3 9 0t7 0" fill="none" stroke="#114536" stroke-width="2.4" stroke-linecap="round"/></svg>OasisTrace</div>
+<nav aria-label="Main"><button id="home">Orchard</button><button id="edit">Meter log</button><button id="study">User test</button></nav>
+<button id="download" class="light">Export report ↓</button></div></header>
+<main id="app"></main><div id="status" role="status"></div>
+<footer>OasisTrace &nbsp; / &nbsp; Al Dhafra · Track 1 &nbsp; · &nbsp; Works offline. Records stay in this browser where storage is available. Export before closing.</footer>
+<script id="engine">
+'use strict';
+const num=n=>Number(n.toFixed(3)).toLocaleString('en-US',{maximumFractionDigits:3});
+const signed=n=>(n>0?'+':'')+num(n);
+const sum=a=>a.reduce((v,n)=>v+n,0);
+const median=a=>[...a].sort((a,b)=>a-b)[1];
+const positive=x=>Number.isFinite(x)&&x>=.001&&x<=1e8;
+const zoneRx=/^[A-Za-z0-9][A-Za-z0-9 _-]{0,11}$/;
+function check(rows){
+ if(!Array.isArray(rows)||rows.length<1||rows.length>24)throw Error('Use 1 to 24 zones.');
+ const names=new Set();
+ for(const [i,r] of rows.entries()){
+  if(!zoneRx.test(r.name)||names.has(r.name.toLowerCase()))throw Error('Row '+(i+1)+' needs a unique zone code. Start with a letter or digit and use up to 12 letters, digits, spaces, hyphens or underscores.');
+  names.add(r.name.toLowerCase());
+  if(!Array.isArray(r.prior)||r.prior.length!==3||!r.prior.every(positive)||!positive(r.refMin)||!positive(r.min)||r.min<.01||r.refMin<.01||!Number.isFinite(r.now)||r.now<0||r.now>1e8)throw Error('Check the readings for '+r.name+'. Reference volumes must be at least 0.001 L, times at least 0.01 min and today’s volume at least zero. Maximum input 100,000,000.');
+ }
+ return rows;
+}
+function sample(){
+ return [960,1200,1440,1080,1320,1200,1260,1140].map((v,i)=>({name:'P0'+(i+1),prior:[v-12,v+12,v],refMin:60,min:60,now:v+(i===5?360:i===2?-360:0)}));
+}
+function analyse(r,repeat){
+ const med=median(r.prior),mad=median(r.prior.map(v=>Math.abs(v-med)));
+ const base=med/r.refMin,rate=repeat?repeat.litres/repeat.min:r.now/r.min,expected=base*r.min;
+ const change=(rate-base)/base,band=Math.max(.15,3*mad/med);
+ const diff=Number(((rate-base)*r.min).toFixed(6));
+ const kind=rate===0?'low':change>band+1e-10?'high':change< -band-1e-10?'low':'normal';
+ return {name:r.name,kind,rate,base,expected,diff,band,change,volume:rate*r.min,unstable:3*mad/med>.15};
+}
+function totals(a){
+ return {expected:sum(a.map(x=>x.expected)),volume:sum(a.map(x=>x.volume)),excess:sum(a.map(x=>x.kind==='high'?x.diff:0)),short:sum(a.map(x=>x.kind==='low'?-x.diff:0)),flags:a.filter(x=>x.kind!=='normal').length};
+}
+function retest(r,litres,min){
+ if(!Number.isFinite(litres)||litres<0||litres>1e8||!positive(min)||min<.01)throw Error('Enter a valid volume and duration.');
+ const after=analyse(r,{litres,min}),before=analyse(r);
+ const gain=before.kind==='high'&&after.kind!=='low'?Math.max(0,before.diff-Math.max(0,after.diff)):0;
+ return {after,before,gain,litres,min};
+}
+const headings='zone,run1_L,run2_L,run3_L,reference_min,current_L,current_min';
+const serialize=rows=>[headings,...rows.map(r=>[r.name,...r.prior,r.refMin,r.now,r.min].join(','))].join('\n');
+function parseTable(s){
+ const lines=s.trim().split(/\r?\n/);if(lines[0].replace(/\t/g,',').trim()===headings)lines.shift();
+ return check(lines.map((line,i)=>{
+  const v=line.split(/[,\t]/).map(s=>s.trim());
+  if(v.length!==7||v.some(s=>!s)||!v.slice(1).every(n=>/^\d*\.?\d+$/.test(n)))throw Error('Check row '+(i+1)+'. Use seven fields per row and a decimal point for fractions.');
+  return {name:v[0],prior:v.slice(1,4).map(Number),refMin:+v[4],now:+v[5],min:+v[6]};
+ }));
+}
+function studyReport(records){
+ const stats=mode=>{const a=records.map(x=>x.rounds.find(t=>t.mode===mode));
+ return mode+' | both correct '+a.filter(x=>x.high===x.pickedHigh&&x.low===x.pickedLow).length+' | mean seconds '+(sum(a.map(x=>x.seconds))/a.length).toFixed(1)};
+ return ['# OasisTrace | Two-zone search','', 'Sessions: '+records.length+'. Each session used one raw table and one guided view.',stats('raw'),stats('guided'),'',
+ 'Timed simulated tasks. Each person selected the high and low zones. Unanswered or reversed choices count as unsuccessful. Order alternates locally. No field savings were measured.',
+ ...records.map((x,i)=>['','## Participant '+(i+1)+' · '+x.date,...x.rounds.map(t=>t.mode+' | expected high '+t.high+', low '+t.low+' | selected high '+(t.pickedHigh||'none')+', low '+(t.pickedLow||'none')+' | '+t.seconds+' s')].join('\n'))].join('\n');
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), app=$('app'), on=(id,fn)=>$(id).onclick=fn;
+const html=(s)=>String(s).replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
+const labels={normal:'Within band',high:'High flow',low:'Low flow'};
+const hue={normal:'#34745a',high:'#a64119',low:'#175f92'};
+let toastTimer;
+function toast(msg){$('status').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('status').textContent='',3900)}
+function store(k,v){try{localStorage.setItem('ot-v1-'+k,JSON.stringify(v))}catch(e){toast('Storage unavailable. Export before closing.')}}
+function load(k){try{return JSON.parse(localStorage.getItem('ot-v1-'+k))}catch(e){return null}}
+function download(filename,content,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+let field=load('orchard'),records=load('tests')||[],working,chosen=0,view='home',exercise=null,showRepeat=false;
+try{if(field){check(field.rows);field.rows.forEach((r,i)=>{const p=field.repeats[i];if(p)retest(r,p.litres,p.min)})}}catch{field=null}
+const demo=()=>({rows:sample(),repeats:{},isDemo:true});
+working=field||demo();
+function change(name){
+ if(exercise&&!confirm('Leave this exercise? Only completed and saved sessions are kept.'))return;
+ if(view==='edit'&&$('log')&&$('log').dataset.dirty==='y'&&!confirm('Discard the unsaved edits to this log?'))return;
+ exercise=null;view=name;showRepeat=false;
+ for(const id of ['home','edit','study'])$(id).setAttribute('aria-current',id===name?'page':'false');
+ $('download').hidden=name!=='home';
+ ({home:orchard,edit:editor,study:study})[name]();window.scrollTo(0,0);
+}
+for(const id of ['home','edit','study'])on(id,()=>change(id));
+function selectFirst(){const a=working.rows.map(r=>analyse(r));chosen=a.map((x,i)=>({x,i})).sort((a,b)=>b.x.diff*(b.x.kind==='high')-a.x.diff*(a.x.kind==='high')||Math.abs(b.x.diff)-Math.abs(a.x.diff))[0].i;
+ if(a[chosen].kind==='normal'&&a.some(x=>x.kind!=='normal'))chosen=a.findIndex(x=>x.kind!=='normal')}
+function tag(kind){return '<span class="badge '+kind+'">'+labels[kind]+'</span>'}
+const desc=x=>x.kind==='normal'?'Within band':signed(x.diff)+' L';
+function mapping(data,selected=-1,readonly=false){
+ const cols=window.innerWidth<620?2:4,n=Math.ceil(data.length/cols),w=cols*166+34,h=151*n+44;
+ const colors={normal:['#c7deb4','#90b584','#365d3f','#678e46'],high:['#ffdab2','#ea9450','#824821','#c87835'],low:['#c7e5f8','#71a8cd','#245d6f','#488c9c']};
+ let svg='<svg id="map" role="group" aria-label="Schematic irrigation zones" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'"><defs>';
+ for(const k in colors){const c=colors[k];svg+='<g id="p'+k+'"><ellipse cx="3" cy="4" rx="13" ry="11" fill="#362f1f" opacity=".11"/>';
+ for(let j=0;j<10;j++)svg+='<path transform="rotate('+(36*j)+')" fill="'+c[j%2?2:3]+'" d="M0 1Q-6 -6 0 -15Q-1 -10 2 -8L1 -6L3 -6Q4 -3 0 1"/>';
+ svg+='<circle r="2.5" fill="#e7c969"/></g>'}
+ svg+='</defs><rect width="100%" height="100%" fill="#eee9d6"/>';
+ for(let k=0;k<17;k++)svg+='<path d="M-5 '+k*26+' q120 -38 250 0t230 0t230 0" opacity=".4" fill="none" stroke="#d1c699"/>';
+ svg+='<path d="M12 13H'+(w-12)+'M12 13V'+(h-13)+'" stroke="#61979a" stroke-width="3" fill="none"/><circle cx="12" cy="13" r="6" fill="#18534c" stroke="white" stroke-width="2"/><text x="'+(w-24)+'" y="'+(h-9)+'" text-anchor="end" font-size="10" letter-spacing="1.5" font-weight="bold" fill="#50695b">SCHEMATIC · '+data.length+' ZONES</text>';
+ data.forEach((v,i)=>{
+  const col=i%cols,row=Math.floor(i/cols),x=23+col*166,y=23+151*row,k=v.kind,c=colors[k],sel=selected===i;
+  const title=v.name+', '+labels[k]+', '+signed(v.diff)+' litres';
+  svg+='<g transform="translate('+x+','+y+')" '+(readonly?'role="img"':'role="button" tabindex="0" aria-pressed="'+sel+'" data-zone="'+i+'"')+' aria-label="'+title+'"><title>'+title+'</title>';
+  svg+='<path d="M77 -10V4" stroke="#61979a" stroke-width="3"/><rect class="plot" x="0" y="0" rx="10" width="154" height="139" fill="'+c[0]+'" stroke="'+(sel?'#103e35':c[1])+'" stroke-width="'+(sel?3.5:1.2)+'"/>';
+  for(let j=0;j<2;j++){svg+='<path d="M10 '+(49+j*33)+'h134" stroke="'+c[2]+'" stroke-opacity=".23" stroke-width="2"/>';for(let z=0;z<4;z++)svg+='<use href="#p'+k+'" transform="translate('+(23+z*36)+','+(49+j*33)+') rotate('+(i+z)*17+')"/>'}
+  svg+='<text x="11" y="23" font-size="'+(v.name.length>9?12:15)+'" font-weight="700" fill="#163b33">'+v.name+'</text>';
+  if(!readonly&&working.repeats[i])svg+='<circle cx="135" cy="18" r="10" fill="#185041"/><text x="135" y="23" text-anchor="middle" fill="white" font-size="14">✓</text>';
+  else if(k!=='normal')svg+='<text x="134" y="24" text-anchor="middle" font-size="19" font-weight="bold" fill="'+hue[k]+'">'+(k==='high'?'↑':'↓')+'</text>';
+  svg+='<rect x="8" y="104" rx="7" width="138" height="27" fill="'+(k==='normal'?'#eff6e8':hue[k])+'"/><text x="77" y="123" text-anchor="middle" font-size="'+(desc(v).length>13?11:14)+'" font-weight="bold" fill="'+(k==='normal'?'#365944':'white')+'">'+desc(v)+'</text></g>';
+ });
+ return svg+'</svg>';
+}
+function metric(l,v,unit,note,cl=''){return '<div class="metric"><small>'+l+'</small><b class="'+cl+'">'+v+' <i>'+unit+'</i></b><small>'+note+'</small></div>'}
+function orchard(){
+ const a=working.rows.map(r=>analyse(r)),s=totals(a),d=working.isDemo;
+ const headline=s.flags&&Math.abs(s.expected-s.volume)<.001?'Same total. '+s.flags+(s.flags===1?' zone needs a check.':' zones need a check.'):s.flags?s.flags+' '+(s.flags===1?'zone needs':'zones need')+' a check.':'Flows are within their bands.';
+ app.innerHTML='<div class="row intro"><div><div class="kicker">'+(d?'Liwa · East orchard &nbsp; / &nbsp; Simulated farm':'My orchard &nbsp; / &nbsp; Manual readings')+'</div><h1>'+headline+'</h1><p>'+(d&&serialize(working.rows)===serialize(sample())?'The farm total matches the previous run. Compare each zone to see what changed.':'Compared with the median of three reference runs, adjusted for time.')+'</p></div><div class="actions">'+(d&&field?'<button id="resume">My saved log</button>':'')+(!d?'<button id="sample">Try sample</button>':'<button id="reset">Reset demo</button>')+'<button id="meter" class="primary">'+(d?'Use my readings':'Edit readings')+' →</button></div></div>'+
+ '<div class="metrics">'+metric('Water recorded',num(s.volume),'L','Expected '+num(s.expected)+' L for this runtime')+metric('Above baseline',num(s.excess),'L','Flagged high zones','rust')+metric('Below baseline',num(s.short),'L','Flagged low zones','sky')+metric('Zones to inspect',s.flags,' / '+a.length,Object.keys(working.repeats).length+(Object.keys(working.repeats).length===1?' zone rechecked':' zones rechecked'))+'</div>'+
+ '<div class="layout"><div class="card"><div class="row"><h2>Orchard map</h2><span class="small">Select a zone to inspect</span></div>'+mapping(a,chosen)+'<div class="legend"><span><i class="dot over"></i>High flow</span><span><i class="dot under"></i>Low flow</span><span><i class="dot"></i>Within band</span>'+(Object.keys(working.repeats).length?'<span>✓ Rechecked</span>':'')+'</div></div><div class="card" id="panel"></div></div>'+
+ '<details><summary>How does OasisTrace flag a zone?</summary><p>Use separate metered runs under comparable pressure and equipment settings. Each reference run for a given zone must last the same number of minutes. Current durations can differ. A single whole-farm total cannot locate a problem.</p><p>The expected rate is the median of three reference volumes divided by their common duration. An alert needs a change above 15% or three median absolute deviations, whichever threshold is larger. A measured zero always triggers a low-flow warning. These are screening assumptions for this prototype. Three samples can miss normal variability. A warning calls for an inspection.</p><p>Totals above and below baseline include only flagged zones. The map preserves the original readings. Check marks identify repeat measurements. A lower rate can mean poor delivery and should never automatically count as savings.</p></details>';
+ for(const g of document.querySelectorAll('[data-zone]')){
+  function go(){chosen=+g.dataset.zone;showRepeat=false;orchard();if(innerWidth<901)$('panel').scrollIntoView({block:'start'});else document.querySelector('[data-zone="'+chosen+'"]').focus({preventScroll:true})}
+  g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+ }
+ if($('resume'))on('resume',()=>{working=field;selectFirst();showRepeat=false;orchard()});
+ on(d?'reset':'sample',()=>{working=demo();selectFirst();showRepeat=false;orchard()});
+ on('meter',()=>change('edit'));panel();
+}
+function panel(){
+ const r=working.rows[chosen],x=analyse(r),p=working.repeats[chosen],k=x.kind,col=hue[k],max=Math.max(x.base,x.rate),d=working.isDemo;
+ const bar=(name,v,color)=>'<div class="row small"><span>'+name+'</span><b>'+num(v)+' L/min</b></div><div class="bar"><div style="width:'+100*v/max+'%;background:'+color+'"></div></div>';
+ let info=k==='high'?'Check for escaping water, an extra open outlet or a pressure change.':k==='low'?'Check for a clogged emitter, a restriction or reduced pressure.':'Repeat if plants look stressed or conditions have changed.';
+ $('panel').innerHTML='<div class="row"><h2>Zone '+r.name+'</h2>'+tag(k)+'</div><div class="big" style="color:'+col+'">'+signed(x.diff)+' L <span>('+signed(x.change*100)+'%)</span></div><p class="small">'+num(r.now)+' L recorded in '+num(r.min)+' min · expected '+num(x.expected)+' L</p><hr>'+bar('Usual flow',x.base,'#81a393')+bar('Recorded flow',x.rate,col)+
+ '<p class="small">Alert band ±'+num(100*x.band)+'%'+(x.unstable?' · Variable history, review baseline':' · Three baseline runs')+'</p>'+
+ '<div class="inset"><b>'+(k==='normal'?'Keep monitoring':'What to inspect')+'</b><p>'+info+' A reading alone cannot identify the cause.</p></div><div id="next"></div>';
+ if(p&&!showRepeat){
+  const b=retest(r,p.litres,p.min);
+  $('next').innerHTML='<div class="row"><b>'+(d?'Simulated recheck':'Recheck')+'</b>'+tag(b.after.kind)+'</div><p class="space">'+num(b.after.rate)+' L/min on recheck. '+(b.before.kind==='high'&&b.after.kind!=='low'?'<b>'+num(b.gain)+' L less excess</b> per '+num(r.min)+' min at the new rate.':b.after.kind==='low'?'Delivery remains below the lower limit.':'Change from expected flow is now '+signed(100*b.after.change)+'%.')+'</p><button id="again">Edit recheck</button>';
+  on('again',()=>{showRepeat=true;panel()});
+ }else if(!showRepeat){
+  $('next').innerHTML='<button id="repeat" class="primary full">'+(d?'Simulate a recheck':'Enter a recheck')+' →</button>';
+  on('repeat',()=>{showRepeat=true;panel();$('againL').focus()});
+ }else{
+  $('next').innerHTML='<form id="repeatForm"><b>'+(d?'Simulated repeat run':'Repeat measurement')+'</b><p class="small">'+(d?'Sample values assume normal flow after inspection.':'Use the same zone under comparable conditions.')+'</p><div class="fields"><label>Litres<input required type="number" min="0" max="100000000" step="any" id="againL" value="'+(p?p.litres:d?Number(x.expected.toFixed(3)):'')+'"></label><label>Minutes<input required type="number" min=".01" max="100000000" step="any" id="againM" value="'+(p?p.min:r.min)+'"></label></div><div class="actions"><button class="primary">Compare flow</button><button type="button" id="cancel">Cancel</button></div></form>';
+  on('cancel',()=>{showRepeat=false;panel()});
+  $('repeatForm').onsubmit=e=>{e.preventDefault();const litres=$('againL').valueAsNumber,min=$('againM').valueAsNumber;retest(r,litres,min);working.repeats[chosen]={litres,min};if(!d)store('orchard',working);showRepeat=false;orchard();if(innerWidth<901)$('panel').scrollIntoView({block:'start'})};
+ }
+}
+function report(){
+ const a=working.rows.map(r=>analyse(r)),s=totals(a);
+ const lines=['# OasisTrace | Irrigation review','',working.isDemo?'SIMULATION · Fictional Liwa farm and simulated rechecks.':'MANUALLY ENTERED · Unverified readings.','Exported '+new Date().toISOString(),'','Recorded '+num(s.volume)+' L. Expected '+num(s.expected)+' L adjusted for time.','Flagged high zones above expected by '+num(s.excess)+' L. Flagged low zones below expected by '+num(s.short)+' L.','',
+ 'Zone | L/min baseline | L/min measured | Difference L | Screening result | Recheck L / min | Result after recheck | Less excess at original duration L','---|---:|---:|---:|---|---|---|---:'];
+ a.forEach((x,i)=>{const q=working.repeats[i],b=q&&retest(working.rows[i],q.litres,q.min);
+  lines.push([x.name,num(x.base),num(x.rate),signed(x.diff),labels[x.kind],q?num(q.litres)+' / '+num(q.min):'—',q?labels[b.after.kind]:'—',q&&x.kind==='high'&&b.after.kind!=='low'?num(b.gain):'—'].join(' | '))});
+ return lines.concat('','A flag identifies a change. Inspect conditions and verify the cause. Differences are comparisons at equal runtime. No measured or guaranteed conservation is implied.','','## Input readings','','~~~csv',serialize(working.rows),'~~~').join('\n');
+}
+on('download',()=>download(working.isDemo?'SIMULATED-review.md':'Irrigation-review.md',report()));
+function editor(){
+ app.innerHTML='<div class="row intro"><div><div class="kicker">Logbook / Litres and minutes</div><h1>Meter readings</h1><p>Use one row per zone. Record the water used during each run, rather than the cumulative meter value.</p></div><button class="primary" id="apply">Analyse readings →</button></div><div class="card space"><div class="row"><h2 id="logName">My log</h2><div class="actions"><button id="blank">Start blank</button><button id="loadDemo">Fill with sample</button>'+(field?'<button id="restore">Load saved log</button>':'')+'<button id="csv">Export CSV ↓</button></div></div>'+
+ '<div class="inset">For each zone, use three comparable reference runs of equal length. Enter that duration once in <b>Ref min</b>. Today’s run can have a different duration. Use records from a zone meter or separate runs on a shared meter. The log needs volumes for individual zones.</div>'+
+ '<div class="table"><table id="log"><thead><tr><th>Zone</th><th>Run 1 (L)</th><th>Run 2 (L)</th><th>Run 3 (L)</th><th>Ref min</th><th>Today (L)</th><th>Today min</th><th></th></tr></thead><tbody id="entries"></tbody></table></div><div class="row"><button id="add">+ Add zone</button><button id="goAnalyse" class="primary">Analyse readings →</button></div><p class="error" id="err" role="alert"></p>'+
+ '<details><summary>Convert a meter difference from m³ to litres</summary><div class="fields"><label>Start (m³)<input type="number" id="startM" min="0" step="any"></label><label>End (m³)<input type="number" id="endM" min="0" step="any"></label></div><b id="volume">Enter both meter readings.</b></details>'+
+ '<details><summary>Paste readings from a spreadsheet</summary><p>Seven columns in the order above, separated by tabs or commas. Use a period for decimals. The header from Export CSV is optional.</p><textarea class="tabular" rows="5" id="paste" aria-label="Paste meter data" placeholder="'+headings+'&#10;Z1,99,100,101,5,140,5"></textarea><button id="import">Use pasted rows</button><p class="error" id="importMsg" role="alert"></p></details>'+
+ '<p class="small">Analysing a manual log replaces the previous saved log and clears its rechecks. Export any existing report first. A sample stays labelled as simulated.</p></div>';
+ let isSample=false;
+ function dirty(){$('log').dataset.dirty='y'}
+ function fill(rows,example=false){
+  isSample=example;
+  $('logName').textContent=example?'Simulated log':'My log';
+  $('entries').innerHTML=rows.map((r,i)=>'<tr><td><input name="name" aria-label="Zone '+(i+1)+' code" maxlength="12" value="'+html(r.name)+'"></td>'+[...r.prior,r.refMin,r.now,r.min].map((v,j)=>'<td><input type="number" step="any" aria-label="Row '+(i+1)+' '+['reference 1','reference 2','reference 3','reference duration','current volume','current duration'][j]+'" value="'+html(v)+'"></td>').join('')+'<td><button data-remove="'+i+'" aria-label="Remove row '+(i+1)+'" '+(rows.length===1?'disabled':'')+'>×</button></td></tr>').join('');
+  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const rows=read(false);rows.splice(+b.dataset.remove,1);fill(rows,isSample);dirty()});
+  $('err').textContent='';
+ }
+ const blank=i=>({name:'Z'+String(i).padStart(2,'0'),prior:['','',''],refMin:'',now:'',min:''});
+ function read(strict=true){
+  const out=Array.from($('entries').rows,(tr,i)=>{
+   const [name,...values]=Array.from(tr.querySelectorAll('input'),x=>x.value.trim());
+   if(strict&&values.some(v=>v===''))throw Error('Fill all readings in row '+(i+1)+'. Enter 0 for a measured zero today.');
+   const v=strict?values.map(Number):values;
+   return {name,prior:v.slice(0,3),refMin:v[3],now:v[4],min:v[5]};
+  });
+  return strict?check(out):out;
+ }
+ fill(field?field.rows:[blank(1)]);
+ $('entries').oninput=dirty;
+ on('blank',()=>{fill([blank(1)]);dirty()});on('loadDemo',()=>{fill(sample(),true);dirty()});if(field)on('restore',()=>{fill(field.rows);dirty()});
+ on('add',()=>{const a=read(false);if(a.length>=24){$('err').textContent='Up to 24 zones.';return}let n=a.length+1;while(a.some(x=>x.name===blank(n).name))n++;a.push(blank(n));fill(a,isSample);dirty();$('entries').lastElementChild.querySelector('input').focus()});
+ on('csv',()=>{try{download('OasisTrace.csv',serialize(read()),'text/csv')}catch(e){$('err').textContent=e.message}});
+ on('import',()=>{try{const rows=parseTable($('paste').value);const isDemo=serialize(rows)===serialize(sample());fill(rows,isDemo);dirty();$('importMsg').textContent='';toast('Rows loaded. Review the table and analyse.') }catch(e){$('importMsg').textContent=e.message}});
+ function run(){
+  try{const rows=read();const isDemo=isSample||serialize(rows)===serialize(sample());
+   if(field&&!isDemo&&!confirm('Replace your saved readings and rechecks with this log?'))return;
+   working={rows,repeats:{},isDemo};if(!isDemo){field=working;store('orchard',field)}
+   $('log').dataset.dirty='n';selectFirst();change('home');
+  }catch(e){$('err').textContent=e.message;$('err').scrollIntoView({block:'center'})}
+ }
+ on('apply',run);on('goAnalyse',run);
+ $('startM').oninput=$('endM').oninput=()=>{const a=$('startM').valueAsNumber,b=$('endM').valueAsNumber;$('volume').textContent=a>=0&&b>=a?num((b-a)*1000)+' litres used':'Enter two non-negative readings with the end at least equal to the start.'};
+}
+function study(){
+ app.innerHTML='<div class="narrow"><div class="kicker">User test / Two exercises</div><h1>Can you spot both changes?</h1><p>Find which zone ran high and which ran low. Try a plain meter log and an orchard map in separate timed rounds.</p>'+
+ '<div class="card"><h2>New participant</h2><p>Each simulated orchard has eight zones. Compare the same length of time in each run. Choose one zone above its usual flow and one below it. Both selections must be right. The timer starts when each round opens.</p>'+
+ '<div class="inset"><b>For the volunteer</b><p>Participation is optional. The report contains the date, order, answers and elapsed time. No name is requested. Your saved answers may be included in a public hackathon repository. You can leave before saving.</p></div><label><input type="checkbox" id="consent"> I agree to share my anonymous results and have not taken this test before.</label><button id="begin" class="primary space" disabled>Start round 1 →</button></div>'+
+ '<div class="card"><div class="row"><h2>Saved sessions · '+records.length+'</h2><button id="copyResults" '+(!records.length?'disabled':'')+'>Copy results</button><button id="exportTests" '+(!records.length?'disabled':'')+'>Download TESTS.md ↓</button></div><p class="small">Have at least two different people do both rounds. Record unsuccessful attempts too. Keep the same browser and file open.</p>'+
+ (records.length?'<details><summary>Review test log</summary><textarea rows="10" readonly class="tabular" aria-label="Anonymous test log">'+html(studyReport(records))+'</textarea></details><button id="clear">Clear local tests</button>':'')+'</div></div>';
+ $('consent').onchange=()=>$('begin').disabled=!$('consent').checked;
+ on('begin',()=>{if(!$('consent').checked)return;exercise={rounds:[],order:records.length%2?['guided','raw']:['raw','guided']};round()});
+ on('copyResults',async()=>{if(!records.length)return;try{await navigator.clipboard.writeText(studyReport(records));toast('Anonymous report copied. Share it with the test organiser.')}catch{const area=app.querySelector('textarea');area.closest('details').open=true;area.select();toast('Select Copy to share the report.')}});
+ on('exportTests',()=>{if(records.length)download('TESTS.md',studyReport(records))});
+ if($('clear'))on('clear',()=>{if(confirm('Permanently clear all saved test results in this browser?')){records=[];store('tests',records);study()}});
+}
+function challenge(last){
+ const r=sample(),i=Math.floor(Math.random()*8);let j=(i+1+Math.floor(Math.random()*7))%8;
+ if(last&&last.high===r[i].name&&last.low===r[j].name)j=(j+1+(j===((i+7)%8)?1:0))%8;
+ r.forEach((v,n)=>{v.now=median(v.prior)+(n===i?360:n===j?-360:0)});
+ return r;
+}
+function round(){
+ const no=exercise.rounds.length,mode=exercise.order[no],r=challenge(exercise.rounds[0]),a=r.map(v=>analyse(v));
+ const options='<option value="">Choose a zone</option>'+a.map(v=>'<option>'+v.name+'</option>').join('');
+ app.innerHTML='<div class="narrow"><div class="kicker">Round '+(no+1)+' / 2 · '+(mode==='raw'?'Meter log':'Orchard map')+' · Timer running</div><h2>Which zone ran high and which ran low?</h2><p>All runs lasted 60 minutes. Compare today with each zone’s usual volume.</p>'+
+ '<div class="card">'+(mode==='raw'?'<div class="table"><table><thead><tr><th>Zone</th><th>Usual (L)</th><th>Today (L)</th></tr></thead><tbody>'+a.map(x=>'<tr><td>'+x.name+'</td><td>'+num(x.expected)+'</td><td>'+num(x.volume)+'</td></tr>').join('')+'</tbody></table></div>':mapping(a,-1,true))+
+ '<div class="fields"><label>High flow<select id="pickHigh">'+options+'</select></label><label>Low flow<select id="pickLow">'+options+'</select></label></div><div class="actions"><button id="answer" class="primary">Submit choices</button><button id="skip">I couldn’t tell</button></div><p class="error" id="warn" role="alert"></p></div></div>';
+ scrollTo(0,0);
+ const start=performance.now();
+ function finish(blank){
+  const pickedHigh=blank?'':$('pickHigh').value,pickedLow=blank?'':$('pickLow').value;
+  if(!blank&&(!pickedHigh||!pickedLow||pickedHigh===pickedLow)){$('warn').textContent='Choose two different zones or select “I couldn’t tell”.';return}
+  exercise.rounds.push({mode,high:a.find(v=>v.kind==='high').name,low:a.find(v=>v.kind==='low').name,pickedHigh,pickedLow,seconds:Math.round((performance.now()-start)/100)/10});
+  if(no===0){
+   app.innerHTML='<div class="narrow card"><h2>First round complete</h2><p>Next, try another orchard. Look for the same two types of change. The timer will restart.</p><button class="primary space" id="second">Start round 2 →</button></div>';on('second',round);
+  }else{
+   app.innerHTML='<div class="narrow card"><h2>Both rounds complete</h2><p>Save this attempt even if you were unsure. Only saved sessions appear in the report.</p><div class="actions space"><button id="saveTest" class="primary">Save my test</button><button id="discard">Leave without saving</button></div></div>';
+   on('saveTest',()=>{exercise.date=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai'}).format(new Date());records.push(exercise);store('tests',records);exercise=null;study()});on('discard',()=>{exercise=null;study()});
+  }
+  scrollTo(0,0);
+ }
+ on('answer',()=>finish(false));on('skip',()=>finish(true));
+}
+selectFirst();change(location.hash==='#test'?'study':'home');
+window.addEventListener('hashchange',()=>{if(!exercise&&location.hash==='#test')change('study')});
+</script>
+</body></html>
