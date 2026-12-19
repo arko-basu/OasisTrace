@@ -50,7 +50,8 @@ PASS blank cells, duplicate zones, invalid codes and too many rows rejected
 PASS all 56 assignments of equal and opposite changes with the same farm total
 PASS stress test with 56 mixed-duration cases and bounded variation
 PASS known limitation, a 10% shift is missed at the 15% floor
-15 checks passed. Synthetic cases only.
+PASS Flagged zones have visible direction labels and signed differences
+16 checks passed. Synthetic cases only.
 Injected offset in L | Both found | Only one found | Neither found | Total-only alarms
 60 | 0 | 0 | 56 | 0
 120 | 0 | 0 | 56 | 0

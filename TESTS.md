@@ -33,8 +33,12 @@ Each pair is written as **high / low**. Times are in seconds. The final seven-se
 
 ## Interpretation
 
-In session 1 the map target was P05 high and P04 low. The participant selected P04 high and P06 low. The log cannot determine the cause of this mistake. A useful next test is to label unusual zones explicitly with HIGH and LOW and repeat the comparison with new participants.
+In session 1 the map target was P05 high and P04 low. The participant selected P04 high and P06 low. The log cannot determine the cause of this mistake. A repeat comparison with new volunteers could check whether explicit text labels help.
 
 The sample is small, the times vary widely, and the rounds use different simulated readings. The exercise measures recognition and speed. It cannot establish a leak, a repair, avoided water consumption or field accuracy. A farm trial would need independent inspections and comparable meter readings before and after a confirmed repair.
+
+## Changes after the test
+
+The revised map labels each flagged zone HIGH or LOW next to its signed volume. The test selectors also explain which direction to look for. No new volunteer results are available for this revision. New exports mark the interface version for each session. Future comparisons should keep the two versions separate.
 
 [App version used for this test](https://github.com/arko-basu/OasisTrace/blob/999eea9c936fd702473e9f0f9411c281037c47bc/index.html) · [Separate software checks](SOFTWARE-TESTS.md) · [Live app](https://arko-basu.github.io/OasisTrace/)

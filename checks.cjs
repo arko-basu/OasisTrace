@@ -42,4 +42,10 @@ test('stress test with 56 mixed-duration cases and bounded variation',()=>{
 });
 test('known limitation, a 10% shift is missed at the 15% floor',()=>assert.equal(analyse({...p,now:1320}).kind,'normal'));
 assert.equal(fs.readFileSync(path.join(__dirname,'sample.csv'),'utf8').trim(),serialize(data));
+test('Flagged zones have visible direction labels and signed differences',()=>{
+ const expr=scripts[1].match(/const desc=([^;]+);/)[1];
+ const desc=new Function(scripts[0]+';return '+expr)();
+ assert.match(desc(a[5]),/^HIGH\s+\+360 L$/);assert.match(desc(a[2]),/^LOW\s+-360 L$/);
+ assert.equal(desc(a[1]),'Within band');
+});
 console.log(count+' checks passed. Synthetic cases only.');

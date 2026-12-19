@@ -8,7 +8,9 @@ Tatweer Hackathon · Track 1, Environment · Liwa, Al Dhafra
 
 **[Open the live app](https://arko-basu.github.io/OasisTrace/)** · [Try the user test](https://arko-basu.github.io/OasisTrace/#test) · [User test results](TESTS.md) · [Software checks](SOFTWARE-TESTS.md)
 
-**What we observed.** In seven paired sessions, the table took 56.5 seconds on average and the map took 32.7 seconds. Seven table answers and six map answers were fully correct. The trial measured task performance using simulated readings.
+**What we observed in the first version.** In seven paired sessions, the table took 56.5 seconds on average and the map took 32.7 seconds. Seven table answers and six map answers were fully correct. The trial measured task performance using simulated readings.
+
+**What changed.** The revised map labels each flagged zone HIGH or LOW next to its signed volume. The test selectors also explain which direction to look for. No new volunteer results are available for this revision.
 
 [Watch the 43-second walkthrough](DEMO.md) · [MP4](OasisTrace-demo.mp4) · [App](index.html) · [Simulated meter log](sample.csv)
 
@@ -50,7 +52,7 @@ Run `node checks.cjs` with Node 18 or newer. The script uses the calculation cod
 | Unchanged flow at six different run lengths | No alert |
 | A 10% rise from a stable baseline | Missed by design |
 
-The 15 automated checks include these scenarios. They establish software behaviour on known inputs. They provide no field accuracy estimate or volunteer results.
+The 16 automated checks include these scenarios. They establish software behaviour on known inputs. They provide no field accuracy estimate or volunteer results.
 
 ## Testing with people and farms
 

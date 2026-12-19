@@ -2,9 +2,11 @@
 
 **[Open the live app](https://arko-basu.github.io/OasisTrace/)** · [Try the user test](https://arko-basu.github.io/OasisTrace/#test) · [User test results](TESTS.md) · [Software checks](SOFTWARE-TESTS.md)
 
-**What we observed.** In seven paired sessions, the table took 56.5 seconds on average and the map took 32.7 seconds. Seven table answers and six map answers were fully correct. The trial measured task performance using simulated readings.
+**Original test.** In seven paired sessions, the table took 56.5 seconds on average and the map took 32.7 seconds. Seven table answers and six map answers were fully correct. The trial measured task performance using simulated readings.
 
 **Two changes. One unchanged farm total.** This 43-second recording uses screenshots of the working app and simulated measurements.
+
+**Try the update.** Look for HIGH +360 L and LOW −360 L in the sample. Both labels remain visible without relying on colour. The recording below shows the original interface.
 
 ![OasisTrace shows the two flagged zones, their opposite deviations, and a simulated repeat measurement](walkthrough.gif)
 

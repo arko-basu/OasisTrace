@@ -97,8 +97,8 @@ function studyReport(records){
  const stats=mode=>{const a=records.map(x=>x.rounds.find(t=>t.mode===mode));
  return mode+' | both correct '+a.filter(x=>x.high===x.pickedHigh&&x.low===x.pickedLow).length+' | mean seconds '+(sum(a.map(x=>x.seconds))/a.length).toFixed(1)};
  return ['# OasisTrace | Two-zone search','', 'Sessions: '+records.length+'. Each session used one raw table and one guided view.',stats('raw'),stats('guided'),'',
- 'Timed simulated tasks. Each person selected the high and low zones. Unanswered or reversed choices count as unsuccessful. Order alternates locally. No field savings were measured.',
- ...records.map((x,i)=>['','## Participant '+(i+1)+' · '+x.date,...x.rounds.map(t=>t.mode+' | expected high '+t.high+', low '+t.low+' | selected high '+(t.pickedHigh||'none')+', low '+(t.pickedLow||'none')+' | '+t.seconds+' s')].join('\n'))].join('\n');
+ 'Each session has a version label. If versions differ, compare their results separately. Timed simulated tasks. Each person selected the high and low zones. Unanswered or reversed choices count as unsuccessful. Order alternates locally. No field savings were measured.',
+ ...records.map((x,i)=>['','## Participant '+(i+1)+' · '+x.date,'Display version '+(x.version===2?'2 (explicit flow labels)':'1 (original)'),...x.rounds.map(t=>t.mode+' | expected high '+t.high+', low '+t.low+' | selected high '+(t.pickedHigh||'none')+', low '+(t.pickedLow||'none')+' | '+t.seconds+' s')].join('\n'))].join('\n');
 }
 </script>
 <script>
@@ -128,7 +128,7 @@ for(const id of ['home','edit','study'])on(id,()=>change(id));
 function selectFirst(){const a=working.rows.map(r=>analyse(r));chosen=a.map((x,i)=>({x,i})).sort((a,b)=>b.x.diff*(b.x.kind==='high')-a.x.diff*(a.x.kind==='high')||Math.abs(b.x.diff)-Math.abs(a.x.diff))[0].i;
  if(a[chosen].kind==='normal'&&a.some(x=>x.kind!=='normal'))chosen=a.findIndex(x=>x.kind!=='normal')}
 function tag(kind){return '<span class="badge '+kind+'">'+labels[kind]+'</span>'}
-const desc=x=>x.kind==='normal'?'Within band':signed(x.diff)+' L';
+const desc=x=>x.kind==='normal'?'Within band':(x.kind==='high'?'HIGH  ':'LOW  ')+signed(x.diff)+' L';
 function mapping(data,selected=-1,readonly=false){
  const cols=window.innerWidth<620?2:4,n=Math.ceil(data.length/cols),w=cols*166+34,h=151*n+44;
  const colors={normal:['#c7deb4','#90b584','#365d3f','#678e46'],high:['#ffdab2','#ea9450','#824821','#c87835'],low:['#c7e5f8','#71a8cd','#245d6f','#488c9c']};
@@ -240,13 +240,13 @@ function editor(){
  $('startM').oninput=$('endM').oninput=()=>{const a=$('startM').valueAsNumber,b=$('endM').valueAsNumber;$('volume').textContent=a>=0&&b>=a?num((b-a)*1000)+' litres used':'Enter two non-negative readings with the end at least equal to the start.'};
 }
 function study(){
- app.innerHTML='<div class="narrow"><div class="kicker">User test / Two exercises</div><h1>Can you spot both changes?</h1><p>Find which zone ran high and which ran low. Try a plain meter log and an orchard map in separate timed rounds.</p>'+
+ app.innerHTML='<div class="narrow"><div class="kicker">User test / Revision 2</div><h1>Can you spot both changes?</h1><p>Find which zone ran high and which ran low. Try a plain meter log and an orchard map in separate timed rounds.</p>'+
  '<div class="card"><h2>New participant</h2><p>Each simulated orchard has eight zones. Compare the same length of time in each run. Choose one zone above its usual flow and one below it. Both selections must be right. The timer starts when each round opens.</p>'+
  '<div class="inset"><b>For the volunteer</b><p>Participation is optional. The report contains the date, order, answers and elapsed time. No name is requested. Your saved answers may be included in a public hackathon repository. You can leave before saving.</p></div><label><input type="checkbox" id="consent"> I agree to share my anonymous results and have not taken this test before.</label><button id="begin" class="primary space" disabled>Start round 1 →</button></div>'+
  '<div class="card"><div class="row"><h2>Saved sessions · '+records.length+'</h2><button id="copyResults" '+(!records.length?'disabled':'')+'>Copy results</button><button id="exportTests" '+(!records.length?'disabled':'')+'>Download TESTS.md ↓</button></div><p class="small">Have at least two different people do both rounds. Record unsuccessful attempts too. Keep the same browser and file open.</p>'+
  (records.length?'<details><summary>Review test log</summary><textarea rows="10" readonly class="tabular" aria-label="Anonymous test log">'+html(studyReport(records))+'</textarea></details><button id="clear">Clear local tests</button>':'')+'</div></div>';
  $('consent').onchange=()=>$('begin').disabled=!$('consent').checked;
- on('begin',()=>{if(!$('consent').checked)return;exercise={rounds:[],order:records.length%2?['guided','raw']:['raw','guided']};round()});
+ on('begin',()=>{if(!$('consent').checked)return;exercise={version:2,rounds:[],order:records.length%2?['guided','raw']:['raw','guided']};round()});
  on('copyResults',async()=>{if(!records.length)return;try{await navigator.clipboard.writeText(studyReport(records));toast('Anonymous report copied. Share it with the test organiser.')}catch{const area=app.querySelector('textarea');area.closest('details').open=true;area.select();toast('Select Copy to share the report.')}});
  on('exportTests',()=>{if(records.length)download('TESTS.md',studyReport(records))});
  if($('clear'))on('clear',()=>{if(confirm('Permanently clear all saved test results in this browser?')){records=[];store('tests',records);study()}});
@@ -262,7 +262,7 @@ function round(){
  const options='<option value="">Choose a zone</option>'+a.map(v=>'<option>'+v.name+'</option>').join('');
  app.innerHTML='<div class="narrow"><div class="kicker">Round '+(no+1)+' / 2 · '+(mode==='raw'?'Meter log':'Orchard map')+' · Timer running</div><h2>Which zone ran high and which ran low?</h2><p>All runs lasted 60 minutes. Compare today with each zone’s usual volume.</p>'+
  '<div class="card">'+(mode==='raw'?'<div class="table"><table><thead><tr><th>Zone</th><th>Usual (L)</th><th>Today (L)</th></tr></thead><tbody>'+a.map(x=>'<tr><td>'+x.name+'</td><td>'+num(x.expected)+'</td><td>'+num(x.volume)+'</td></tr>').join('')+'</tbody></table></div>':mapping(a,-1,true))+
- '<div class="fields"><label>High flow<select id="pickHigh">'+options+'</select></label><label>Low flow<select id="pickLow">'+options+'</select></label></div><div class="actions"><button id="answer" class="primary">Submit choices</button><button id="skip">I couldn’t tell</button></div><p class="error" id="warn" role="alert"></p></div></div>';
+ '<div class="fields"><label>High flow (above usual)<select id="pickHigh">'+options+'</select></label><label>Low flow (below usual)<select id="pickLow">'+options+'</select></label></div><div class="actions"><button id="answer" class="primary">Submit choices</button><button id="skip">I couldn’t tell</button></div><p class="error" id="warn" role="alert"></p></div></div>';
  scrollTo(0,0);
  const start=performance.now();
  function finish(blank){
